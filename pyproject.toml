@@ -1,38 +1,46 @@
+[build-system]
+build-backend = "hatchling.build"
+requires = [ "hatchling" ]
+
 [project]
 name = "pysparker"
 version = "0.1.1"
 description = "Some utility functions for PySpark."
-authors = [{ name = "Ben Du", email = "longendu@yahoo.com" }]
-requires-python = ">=3.10,<4"
 readme = "README.md"
-license = "MIT"
 keywords = [
-    "PySpark",
-    "utils",
-    "big data",
+  "big data",
+  "PySpark",
+  "utils",
+]
+license = "MIT"
+authors = [ { name = "Ben Du", email = "longendu@yahoo.com" } ]
+requires-python = ">=3.10,<4"
+classifiers = [
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
-    "loguru>=0.6.0",
-    "datacompy[spark]>=0.19.1",
+  "datacompy[spark]>=0.19.1",
+  "loguru>=0.6",
 ]
-
-[project.urls]
-Repository = "https://github.com/legendu-net/pysparker"
+urls.Repository = "https://github.com/legendu-net/pysparker"
 
 [dependency-groups]
 dev = [
-    "ruff>=0.11.7",
-    "pyspark>=3.5.6",
-    "pytest>=7.1.2",
-    "deptry>=0.24.0",
-    "ty>=0.0.8",
+  "deptry>=0.24",
+  "pyproject-fmt>=2.30.2",
+  "pyspark>=3.5.6",
+  "pytest>=7.1.2",
+  "ruff>=0.11.7",
+  "ty>=0.0.8",
 ]
 
-[tool.deptry.per_rule_ignores]
-DEP004 = [
-    "pyspark",
+[tool.deptry]
+per_rule_ignores.DEP004 = [
+  "pyspark",
 ]
-
-[build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
